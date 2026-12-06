@@ -1,17 +1,23 @@
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import MessageBubble from '@/components/MessageBubble';
-import { Message } from '@/lib/ai';
+import { askModel, Message } from '@/lib/ai';
+
+const PROMPT = 'You are a patient tutor. Explain simply, with a short example. Answer in 5 sentences maximum.';
 
 export default function ChatScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState('');
 
-  function send() {
+  async function send() {
     if (text.trim() === '') return;
     const userMessage: Message = { id: Date.now().toString(), role: 'user', content: text.trim() };
-    setMessages([...messages, userMessage]);
+    const history = [...messages, userMessage];
+    setMessages(history);
     setText('');
+    const answer = await askModel(PROMPT, history);
+    const assistantMessage: Message = { id: Date.now().toString() + '-a', role: 'assistant', content: answer };
+    setMessages([...history, assistantMessage]);
   }
 
   return (
