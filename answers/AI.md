@@ -11,7 +11,7 @@ ibm/granite-4-micro
 **`alignSelf`** decides the side. In `MessageBubble`, the user's bubble gets `alignSelf: 'flex-end'` (pushed to the right of the list) and the model's bubble gets `alignSelf: 'flex-start'` (kept on the left). The choice is made by `isUser ? styles.user : styles.assistant`, from `message.role`. `maxWidth: '85%'` keeps a gap on the other side, so the bubbles do not take the full width.
 
 ## Question 3
-My laptop takes about **⟨fill in: X⟩ seconds** to answer. The first question is the slowest, because LM Studio loads the model into memory first; the next answers are faster.
+My laptop takes about **2 seconds** to answer: **1.91 s** for the first question and **1.63 s** for the second. The first one is a little slower because the model has just been loaded; after that, answers are faster.
 
 ## Question 4
 With the LM Studio server stopped, my question appears on the right but **no answer ever comes** and nothing tells me why. `fetch` cannot connect to `10.0.2.2:1234`, so `askModel` throws an error (`TypeError: Network request failed`). Nothing catches it in `send`, so the promise is rejected without being handled: in development, Expo only shows an unhandled-promise-rejection error in its developer overlay. A user of the finished app would see nothing at all.
@@ -24,9 +24,10 @@ It is a problem for a user because the app looks frozen: they don't know if the 
 
 ## Question 6
 Mode **Quiz me**, topic sent: *"SQL joins"*.
-Question asked by the model:
 
-> ⟨fill in: paste the question the model asked you⟩
+The model did **not** ask a question. Instead it explained the topic: it listed the types of joins (INNER, LEFT, RIGHT, FULL, CROSS and NATURAL JOIN) with one line each, and ended with "Each type of join has its own use case depending on what kind of data you want to retrieve from your database."
+
+So `granite-4-micro` ignored the Quiz me instruction ("Ask the student one short question about the topic, then wait for the answer"). A small 3B model follows instructions less reliably than a large one, especially when the user message (just "SQL joins") looks like a request for an explanation. Writing a stricter instruction, for example "Your whole reply must be ONE question, ending with a question mark. Do not explain the topic.", would help.
 
 The **Fix my code** mode (6.5) uses this instruction:
 > You are a code reviewer helping a student. The student sends you a piece of code. Find the bug or bugs, explain each one in one short sentence, then show the full corrected code in a code block. Do not change anything that is not related to a bug.
