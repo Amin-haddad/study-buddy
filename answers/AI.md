@@ -22,3 +22,12 @@ It is a problem for a user because the app looks frozen: they don't know if the 
 - **`catch`** runs only if something in `try` throws an error (server stopped, no model loaded, bad status, bad JSON). Instead of crashing or failing silently, it saves a clear message in the `error` state, which is shown in red above the input.
 - **`finally`** runs **in every case**, after `try` or after `catch`. It calls `setLoading(false)`, so "Thinking…" always disappears and the Send button is enabled again, even when the request failed. Without it, an error would leave the app stuck in loading mode.
 
+## Question 6
+Mode **Quiz me**, topic sent: *"SQL joins"*.
+Question asked by the model:
+
+> ⟨fill in: paste the question the model asked you⟩
+
+The **Fix my code** mode (6.5) uses this instruction:
+> You are a code reviewer helping a student. The student sends you a piece of code. Find the bug or bugs, explain each one in one short sentence, then show the full corrected code in a code block. Do not change anything that is not related to a bug.
+

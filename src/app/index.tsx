@@ -3,11 +3,26 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, Vi
 import MessageBubble from '@/components/MessageBubble';
 import { askModel, Message } from '@/lib/ai';
 
-const PROMPT = 'You are a patient tutor. Explain simply, with a short example. Answer in 5 sentences maximum.';
+const MODES = [
+  {
+    label: 'Explain',
+    prompt: 'You are a patient tutor. Explain simply, with a short example. Answer in 5 sentences maximum.',
+  },
+  {
+    label: 'Quiz me',
+    prompt: 'You are a tutor. Ask the student one short question about the topic, then wait for the answer and correct it kindly.',
+  },
+  {
+    label: 'Fix my code',
+    prompt:
+      'You are a code reviewer helping a student. The student sends you a piece of code. Find the bug or bugs, explain each one in one short sentence, then show the full corrected code in a code block. Do not change anything that is not related to a bug.',
+  },
+];
 
 export default function ChatScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState('');
+  const [mode, setMode] = useState(MODES[0]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -20,7 +35,7 @@ export default function ChatScreen() {
     setError('');
     setLoading(true);
     try {
-      const answer = await askModel(PROMPT, history);
+      const answer = await askModel(mode.prompt, history);
       const assistantMessage: Message = { id: Date.now().toString() + '-a', role: 'assistant', content: answer };
       setMessages([...history, assistantMessage]);
     } catch {
@@ -32,6 +47,18 @@ export default function ChatScreen() {
 
   return (
     <View style={styles.screen}>
+      <View style={styles.modes}>
+        {MODES.map((item) => (
+          <Pressable
+            key={item.label}
+            style={[styles.mode, item.label === mode.label && styles.modeActive]}
+            onPress={() => setMode(item)}
+          >
+            <Text style={item.label === mode.label ? styles.modeTextActive : styles.modeText}>{item.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+
       <FlatList
         style={styles.list}
         data={messages}
@@ -73,6 +100,29 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
     backgroundColor: '#f3f4f6',
+  },
+  modes: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 12,
+  },
+  mode: {
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 99,
+    borderWidth: 1,
+    borderColor: '#d1d5db',
+    backgroundColor: '#ffffff',
+  },
+  modeActive: {
+    backgroundColor: '#111827',
+    borderColor: '#111827',
+  },
+  modeText: {
+    color: '#111827',
+  },
+  modeTextActive: {
+    color: '#ffffff',
   },
   list: {
     flex: 1,
