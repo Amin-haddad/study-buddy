@@ -45,3 +45,15 @@ One answer I am happy with:
 
 > ⟨fill in: paste the answer⟩
 
+## Bonus
+
+### Clear button
+A **Clear** button in the header (top right, added with `<Stack.Screen options={{ headerRight: ... }} />` from the screen) calls `clear()`, which empties `messages` and the error message. It is disabled while the model is thinking or when there is nothing to clear.
+
+### Flashcards mode
+A fifth mode, **Flashcards**, asks the model to answer **only** with JSON:
+> You make revision flashcards. The student gives a topic. Answer ONLY with a JSON array of 4 objects, each with a "question" and an "answer" field, both short strings. No text before or after the JSON, no code block. Example: [{"question": "What is a prop?", "answer": "A value a parent passes to a component."}]
+
+- `parseFlashcards()` in `src/lib/ai.ts` reads the answer. Small models often add a sentence or wrap the JSON in a ```json block anyway, so it keeps only the text between the first `[` and the last `]`, parses it with `JSON.parse` inside a `try`, and keeps only objects that really have a `question` and an `answer` string.
+- If it works, the cards are stored on the message (`cards?: Flashcard[]`) and `MessageBubble` shows a `FlashcardList` instead of a text bubble. Each card shows its question; tapping it flips it to the answer (and back), with a different colour.
+- If the JSON is invalid, the app does not crash: it shows the model's text in a normal bubble with a red note "The model did not answer with valid flashcards".

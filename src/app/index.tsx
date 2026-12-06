@@ -1,7 +1,8 @@
+import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import MessageBubble from '@/components/MessageBubble';
-import { askModel, Message } from '@/lib/ai';
+import { askModel, Message, parseFlashcards } from '@/lib/ai';
 
 const MODES = [
   {
@@ -21,6 +22,11 @@ const MODES = [
     label: 'Summarise notes',
     prompt:
       'You help a software engineering student revise. The student pastes course notes. Reply in three parts: "Key ideas:" with 3 to 6 short bullet points, "Words to know:" with each important term and a one-line definition, and "Exam questions:" with 3 questions a teacher could ask on these notes. Only use what is in the notes; if something is unclear or missing, say so instead of inventing it.',
+  },
+  {
+    label: 'Flashcards',
+    prompt:
+      'You make revision flashcards. The student gives a topic. Answer ONLY with a JSON array of 4 objects, each with a "question" and an "answer" field, both short strings. No text before or after the JSON, no code block. Example: [{"question": "What is a prop?", "answer": "A value a parent passes to a component."}]',
   },
 ];
 
@@ -42,6 +48,14 @@ export default function ChatScreen() {
     try {
       const answer = await askModel(mode.prompt, history);
       const assistantMessage: Message = { id: Date.now().toString() + '-a', role: 'assistant', content: answer };
+      if (mode.label === 'Flashcards') {
+        const cards = parseFlashcards(answer);
+        if (cards) {
+          assistantMessage.cards = cards;
+        } else {
+          setError('The model did not answer with valid flashcards. Showing its text instead.');
+        }
+      }
       setMessages([...history, assistantMessage]);
     } catch {
       setError('Cannot reach LM Studio. Is the server started, with a model loaded?');
@@ -50,8 +64,26 @@ export default function ChatScreen() {
     }
   }
 
+  // Bonus: empty the conversation
+  function clear() {
+    setMessages([]);
+    setError('');
+  }
+
+  const canClear = messages.length > 0 && !loading;
+
   return (
     <View style={styles.screen}>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <Pressable onPress={clear} disabled={!canClear} style={styles.clear}>
+              <Text style={[styles.clearText, !canClear && styles.clearDisabled]}>Clear</Text>
+            </Pressable>
+          ),
+        }}
+      />
+
       <View style={styles.modes}>
         {MODES.map((item) => (
           <Pressable
@@ -105,6 +137,18 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
     backgroundColor: '#f3f4f6',
+  },
+  clear: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  clearText: {
+    color: '#b91c1c',
+    fontWeight: '600',
+    fontSize: 16,
+  },
+  clearDisabled: {
+    opacity: 0.3,
   },
   modes: {
     flexDirection: 'row',

@@ -1,8 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
+import FlashcardList from '@/components/FlashcardList';
 import { Message } from '@/lib/ai';
 
 export default function MessageBubble({ message }: { message: Message }) {
   const isUser = message.role === 'user';
+  if (message.cards) {
+    return <FlashcardList cards={message.cards} />;
+  }
   return (
     <View style={[styles.bubble, isUser ? styles.user : styles.assistant]}>
       <Text style={isUser ? styles.userText : styles.assistantText}>{message.content}</Text>
