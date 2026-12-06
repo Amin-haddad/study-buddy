@@ -17,3 +17,8 @@ My laptop takes about **⟨fill in: X⟩ seconds** to answer. The first question
 With the LM Studio server stopped, my question appears on the right but **no answer ever comes** and nothing tells me why. `fetch` cannot connect to `10.0.2.2:1234`, so `askModel` throws an error (`TypeError: Network request failed`). Nothing catches it in `send`, so the promise is rejected without being handled: in development, Expo only shows an unhandled-promise-rejection error in its developer overlay. A user of the finished app would see nothing at all.
 It is a problem for a user because the app looks frozen: they don't know if the model is still thinking, if they should wait or retry, or that the server is the problem. The app must show that it is waiting and explain errors (done in STEP-5).
 
+## Question 5
+- **`try`** contains the code that may fail: calling `askModel()` (two network requests to LM Studio) and adding the answer bubble. If everything works, the answer is shown and `catch` is skipped.
+- **`catch`** runs only if something in `try` throws an error (server stopped, no model loaded, bad status, bad JSON). Instead of crashing or failing silently, it saves a clear message in the `error` state, which is shown in red above the input.
+- **`finally`** runs **in every case**, after `try` or after `catch`. It calls `setLoading(false)`, so "Thinking…" always disappears and the Send button is enabled again, even when the request failed. Without it, an error would leave the app stuck in loading mode.
+
