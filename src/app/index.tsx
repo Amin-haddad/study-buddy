@@ -17,6 +17,11 @@ const MODES = [
     prompt:
       'You are a code reviewer helping a student. The student sends you a piece of code. Find the bug or bugs, explain each one in one short sentence, then show the full corrected code in a code block. Do not change anything that is not related to a bug.',
   },
+  {
+    label: 'Summarise notes',
+    prompt:
+      'You help a software engineering student revise. The student pastes course notes. Reply in three parts: "Key ideas:" with 3 to 6 short bullet points, "Words to know:" with each important term and a one-line definition, and "Exam questions:" with 3 questions a teacher could ask on these notes. Only use what is in the notes; if something is unclear or missing, say so instead of inventing it.',
+  },
 ];
 
 export default function ChatScreen() {
@@ -103,6 +108,7 @@ const styles = StyleSheet.create({
   },
   modes: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 8,
     marginBottom: 12,
   },

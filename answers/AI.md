@@ -31,3 +31,17 @@ Question asked by the model:
 The **Fix my code** mode (6.5) uses this instruction:
 > You are a code reviewer helping a student. The student sends you a piece of code. Find the bug or bugs, explain each one in one short sentence, then show the full corrected code in a code block. Do not change anything that is not related to a bug.
 
+## Question 7
+My mode: **Summarise notes**. It turns my course notes into revision material.
+
+Instruction:
+> You help a software engineering student revise. The student pastes course notes. Reply in three parts: "Key ideas:" with 3 to 6 short bullet points, "Words to know:" with each important term and a one-line definition, and "Exam questions:" with 3 questions a teacher could ask on these notes. Only use what is in the notes; if something is unclear or missing, say so instead of inventing it.
+
+Why this instruction: it gives a fixed format (three titled parts) so every answer is easy to scan, limits the length, and forbids the model from inventing content that is not in my notes, a common problem with small models.
+
+Tested with three different notes: ⟨fill in: e.g. React Native props and state / SQL normalisation / TCP vs UDP⟩.
+
+One answer I am happy with:
+
+> ⟨fill in: paste the answer⟩
+
