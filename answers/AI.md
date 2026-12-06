@@ -40,11 +40,26 @@ Instruction:
 
 Why this instruction: it gives a fixed format (three titled parts) so every answer is easy to scan, limits the length, and forbids the model from inventing content that is not in my notes, a common problem with small models.
 
-Tested with three different notes: ⟨fill in: e.g. React Native props and state / SQL normalisation / TCP vs UDP⟩.
+Tested with three different notes: **React Native** (props, state, FlatList), **databases** (primary and foreign keys, normalisation) and **networks** (TCP vs UDP).
 
-One answer I am happy with:
+One answer I am happy with, for the networks notes (TCP vs UDP):
 
-> ⟨fill in: paste the answer⟩
+> - **TCP (Transmission Control Protocol)**:
+>   - Connection-Oriented: Establishes a dedicated connection before data transfer begins.
+>   - **Three-Way Handshake**:
+>     - A process where the client sends a SYN packet to the server, the server responds with a SYN-ACK packet, and finally, the client replies with an ACK packet. This sequence confirms both parties' readiness for communication.
+>   - Guarantees Delivery: Ensures that data packets are delivered in the correct order.
+>   - **Packet Order**: Maintains the sequence of packets to ensure that they arrive correctly.
+> - **UDP (User Datagram Protocol)**:
+>   - Connectionless: No dedicated connection is established before data transfer; it's a "fire-and-forget" model.
+>   - Faster than TCP as there’s no handshake process required for every packet sent.
+>   - No Guarantee of Delivery or Order: Does not ensure that packets will be received or in the correct sequence.
+> - **Use Cases**:
+>   - **TCP**: Primarily used for activities requiring reliability and order, such as web browsing (for loading web pages) and email transmission.
+>   - **UDP**: Used for applications where speed is crucial and some loss of data can occur without significant impact, like video calls, online gaming, and DNS lookups.
+
+What I like: the notes are turned into a clear structure (TCP / UDP / use cases) that is quick to revise, every point of my notes is kept, and it adds the full names of the protocols.
+What could be better: the model did not use my three parts ("Key ideas", "Words to know", "Exam questions"), so there are no exam questions, and it added details that were not in my notes (the SYN / SYN-ACK / ACK steps). Those details are correct, but the instruction asked it not to add content. As in Question 6, the small model follows the topic well but follows the requested format less strictly.
 
 ## Bonus
 
